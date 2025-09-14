@@ -1,95 +1,64 @@
 #include <stdio.h>
 
 int main () {
-    char nom[30] ;
-    double math;
-    double arabe;
-    double francais;
-    double anglais;
-    double philosof;
-    double total ;
-    double moyenne;
+    char nom[30];
+    double notes[5];
+    char* matieres[] = {"math", "arabe", "francais", "anglais", "philosof"};
+    double total = 0, moyenne;
+    int i;
 
     printf("votre nom : \n");
-    scanf("%s",&nom);
+    scanf("%s", nom);
 
-    printf("votre note en math : \n");
-    scanf("%lf",&math);
-
-    printf("votre note en arabe : \n");
-    scanf("%lf",&arabe);
-
-    printf("votre note en francais : \n");
-    scanf("%lf",&francais);
-
-    printf("votre note en anglais : \n");
-    scanf("%lf",&anglais);
-
-    printf("votre note en philosof : \n");
-    scanf("%lf",&philosof);
-
-        printf("L'etudiant %s ,",nom);
-
-        total = math + arabe + anglais + francais + philosof ;
-        printf("votre total des notes est : %lf \n",total);
-        moyenne = total / 5 ;
-        printf("votre moyenne est : %lf \n",moyenne);
-        
-    double hautenote = math;
-
-        if (arabe > hautenote)  hautenote = arabe;
-
-        if ( anglais > hautenote) hautenote = anglais;
-
-        if ( francais > hautenote) hautenote = francais;
-
-        if ( philosof > hautenote) hautenote = philosof;
-        
-        printf("la note la plus haute est : %lf \n",hautenote);
+    for (i = 0; i < 5; i++) {
+        printf("votre note en %s : \n", matieres[i]);
+        scanf("%lf", &notes[i]);
+        total += notes[i];
+    }
 
 
+    moyenne = total / 5.0;
 
-    double bassenote = math;
-    
-        if (arabe < bassenote)  bassenote = arabe;
+    printf("  ___ || L'etudiant %s || ___  \n \n", nom);
+    printf("  ==> votre total des notes est : %.2lf \n \n", total);
+    printf("  ==> votre moyenne est : %.2lf \n \n", moyenne);
 
-        if ( anglais < bassenote) bassenote = anglais;
+    double hautenote = notes[0];
+    for (i = 1; i < 5; i++) {
+        if (notes[i] > hautenote) {
+            hautenote = notes[i];
+        }
+    }
+    printf("  ==> la note la plus haute est : %.2lf \n", hautenote);
 
-        if ( francais < bassenote) bassenote = francais;
-
-        if ( philosof < bassenote) bassenote = philosof;
-        
-        printf("la note la plus basse est : %lf \n",bassenote);
+    double bassenote = notes[0];
+    for (i = 1; i < 5; i++) {
+        if (notes[i] < bassenote) {
+            bassenote = notes[i];
+        }
+    }
+    printf("  ==> la note la plus basse est : %.2lf \n", bassenote);
 
 
     if (moyenne >= 90) {
-        printf(" votre moyenne = %lf , A : Excellent ",moyenne);
-
-    }else if (moyenne >= 80 && moyenne <= 89)
-    {
-        printf(" votre moyenne = %lf , B : Très bien ",moyenne);
-
-    }else if (moyenne >= 70 && moyenne <= 79)
-    {
-        printf(" votre moyenne = %lf , C : Bien ",moyenne);
-
-   }else if (moyenne >= 60 && moyenne <= 69)
-    {
-        printf(" votre moyenne = %lf , D : Passable ",moyenne);
-    }else if (moyenne < 60 )
-    {
-        printf(" votre moyenne = %lf , F : Échec ",moyenne);
-    };
-    
-   if (moyenne >= 50) {
-        printf(" votre moyenne = %lf , congratulation, tu es  réussi ",moyenne);
-
-    }else if (moyenne < 50)
-    {
-        printf(" votre moyenne = %lf ,Dommage tu es  échoué, l'annee provhaine inshallah ",moyenne);
-
+        printf("  ==> votre moyenne = %.2lf , A : Excellent\n", moyenne);
+    } else if (moyenne >= 80) {
+        printf("  ==> votre moyenne = %.2lf , B : Très bien\n", moyenne);
+    } else if (moyenne >= 70) {
+        printf("  ==> votre moyenne = %.2lf , C : Bien\n", moyenne);
+    } else if (moyenne >= 60) {
+        printf("  ==> votre moyenne = %.2lf , D : Passable\n", moyenne);
+    } else {
+        printf("  ==> votre moyenne = %.2lf , F : Échec\n \n \n", moyenne);
     }
 
+
+
+    if (moyenne >= 50) {
+        printf("  ==>  Félicitations, tu es réussi\n");
+    } else {
+        printf("  ==>  Dommage tu es échoué, l'année prochaine inshallah\n");
+    }
 
     return 0;
 }
